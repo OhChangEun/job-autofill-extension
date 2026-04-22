@@ -30,6 +30,8 @@ const profile = {
   high_school_location: "지역",
   high_school_start: "YYYY.MM.DD",
   high_school_end: "YYYY.MM.DD",
+  high_school_type: "인문계/실업계",
+  high_school_session: "주간/야간",
 
   // 학력 — 대학교
   school: "대학교명",
@@ -41,6 +43,11 @@ const profile = {
   university_start: "YYYY.MM.DD",
   university_end: "YYYY.MM.DD",
   graduation_year: "YYYY",
+  university_campus: "본교/분교",
+  university_admission_type: "입학",
+  major_type: "주전공/복수전공/부전공",
+  major_category: "공학(컴퓨터/통신)",
+  university_session: "주간/야간",
 
   // 경력
   experience: "신입",
@@ -58,6 +65,7 @@ const profile = {
   edu_org: "교육기관명",
   edu_start: "YYYY.MM.DD",
   edu_end: "YYYY.MM.DD",
+  edu_hours: "0",
   edu_detail: "교육 상세 내용을 여기에 입력하세요.",
 
   // 선택형 필드
