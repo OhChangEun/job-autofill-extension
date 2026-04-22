@@ -85,16 +85,22 @@ async function callAI(fields) {
     .join("\n");
 
   const prompt = `You are a form autofill assistant for Korean job applications.
-Map each form field to the most appropriate profile key. Return ONLY a JSON object.
+Your job is to map each form field to the correct profile KEY NAME.
 
-Available profile keys:
+Available profile keys and their values:
 ${profileSummary}
 
 Form fields:
 ${fieldsSummary}
 
+IMPORTANT: Return the profile KEY NAME, NOT the value.
+Example: if field [3] asks for 이름 and profile has  name: "오창은", return {"3": "name"}
+Correct:   {"3": "name"}
+WRONG:     {"3": "오창은"}
+
 Rules:
-- Return ONLY valid JSON: {"fieldIndex": "profileKey", ...} (keys must be strings)
+- Return ONLY valid JSON: {"fieldIndex": "profileKeyName", ...}
+- Values must be exact profile key names from the list above
 - Only map fields you are confident about; omit uncertain ones
 - For radio buttons, map only if this specific option's value or label matches the profile value
 - Do not map file upload fields`;
@@ -266,16 +272,20 @@ async function runAutofill() {
     // 3. Get AI mapping
     const mapping = await callAI(fieldsMeta);
 
-    // 4. Fill matched fields
+    // 4. Re-scan DOM for fresh element references
+    // API 호출 중 React/Vue가 재렌더링해서 기존 element 참조가 detached됐을 수 있음
+    const freshFields = scanFormFields();
+
+    // 5. Fill matched fields
     let filled = 0;
-    fields.forEach((field) => {
+    freshFields.forEach((field) => {
       const profileKey = mapping[field.index];
       if (profileKey && fillField(field, profileKey)) {
         filled++;
       }
     });
 
-    return { success: true, filled, total: fields.length };
+    return { success: true, filled, total: freshFields.length };
   } catch (err) {
     return { success: false, error: err.message };
   }
