@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI 자동입력 - 채용 지원서",
+  "version": "1.0.0",
+  "description": "AI가 채용 지원 폼을 자동으로 분석하고 입력합니다.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI 자동입력"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["profile.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
